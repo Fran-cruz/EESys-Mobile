@@ -22,7 +22,7 @@ const String baseUrl = "$baseDomain/graphql";
 const String defaultChannelId = "1";
 
 ///default store code
-const String defaultStoreCode = "en";
+const String defaultStoreCode = "es";
 
 const String defaultLanguageName = "English";
 
@@ -35,9 +35,7 @@ const String defaultAppTitle = "Equipos Electricos";
 ///default channel name
 const String defaultChannelName = "com.webkul.bagisto_mobikul/channel";
 
-const String demoEmail = "";
 
-const String demoPassword = "";
 
 ///supported locales in app
 List<Locale> supportedLocale = [

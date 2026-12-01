@@ -24,9 +24,8 @@ class _SignInScreenState extends State<SignInScreen> with EmailValidator {
   SignInModel? _signInModel;
   final _signInFormKey = GlobalKey<FormState>();
   final bool _autoValidate = false;
-  final passwordController = TextEditingController(
-      text: demoPassword);
-  final emailController = TextEditingController(text: demoEmail);
+  final passwordController = TextEditingController();
+  final emailController = TextEditingController();
   String passwordValue = "";
   String emailValue = "";
   bool showPassword = false;
