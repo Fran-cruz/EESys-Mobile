@@ -9,6 +9,7 @@
  */
 
 import 'package:bagisto_app_demo/screens/cart_screen/utils/cart_index.dart';
+import 'package:bagisto_app_demo/utils/responsive.dart';
 import 'package:bagisto_app_demo/screens/categories_screen/utils/index.dart';
 import 'package:bagisto_app_demo/screens/drawer/utils/index.dart';
 
@@ -52,6 +53,15 @@ class SubCategoriesView extends StatefulWidget {
 }
 
 class _SubCategoriesViewState extends State<SubCategoriesView> {
+  /// Height of each product card; keeps the phone value (2 columns)
+  /// and scales with the card width when there are more columns.
+  double _gridItemExtent(Size size) {
+    final columns = productGridColumns(size.width);
+    if (columns == 2) return (size.height / 3) + 140;
+    final itemWidth = (size.width - AppSizes.spacingNormal * 2) / columns;
+    return itemWidth * 1.4 + 140;
+  }
+
   bool? isGrid = true;
   List? superAttributes = [];
 
@@ -104,12 +114,10 @@ class _SubCategoriesViewState extends State<SubCategoriesView> {
                                               0,
                                       gridDelegate:
                                           SliverGridDelegateWithFixedCrossAxisCount(
-                                        mainAxisExtent: (MediaQuery.of(context)
-                                                    .size
-                                                    .height /
-                                                3) +
-                                            140,
-                                        crossAxisCount: 2,
+                                        mainAxisExtent: _gridItemExtent(
+                                            MediaQuery.of(context).size),
+                                        crossAxisCount: productGridColumns(
+                                            MediaQuery.of(context).size.width),
                                       ),
                                       itemBuilder:
                                           (BuildContext context, int index) {

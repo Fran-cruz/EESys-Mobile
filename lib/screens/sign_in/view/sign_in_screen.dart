@@ -11,7 +11,7 @@
 
 import 'package:bagisto_app_demo/screens/sign_in/utils/index.dart';
 
-import '../../../utils/server_configuration.dart';
+import 'package:bagisto_app_demo/utils/responsive.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({Key? key}) : super(key: key);
@@ -151,6 +151,7 @@ class _SignInScreenState extends State<SignInScreen> with EmailValidator {
       child: Center(
         child: SingleChildScrollView(
           child: Container(
+            constraints: const BoxConstraints(maxWidth: formMaxWidth),
             padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingWide),
             child: Form(
               key: _signInFormKey,

@@ -9,6 +9,7 @@
  */
 
 import 'package:bagisto_app_demo/screens/forget_password/utils/index.dart';
+import 'package:bagisto_app_demo/utils/responsive.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
   const ForgetPasswordScreen({Key? key}) : super(key: key);
@@ -105,7 +106,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen>
   /// ui form
   _form() {
     return SafeArea(
+      child: SingleChildScrollView(
+        child: Center(
       child: Container(
+        constraints: const BoxConstraints(maxWidth: formMaxWidth),
         padding: const EdgeInsets.symmetric(
             vertical: AppSizes.spacingSmall,
             horizontal: AppSizes.spacingWide),
@@ -158,6 +162,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen>
               ),
             ],
           ),
+        ),
+      ),
         ),
       ),
     );

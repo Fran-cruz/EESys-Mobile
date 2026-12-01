@@ -10,6 +10,7 @@
 
 
 import 'package:bagisto_app_demo/screens/sign_up/utils/index.dart';
+import 'package:bagisto_app_demo/utils/responsive.dart';
 
 import '../widgets/news_letter_checkbox.dart';
 
@@ -122,7 +123,9 @@ class _SignUpScreenState extends State<SignUpScreen> with EmailValidator {
   _form() {
     return SingleChildScrollView(
       child: SafeArea(
-        child: Container(
+        child: Center(
+          child: Container(
+          constraints: const BoxConstraints(maxWidth: formMaxWidth),
           padding: const EdgeInsets.symmetric(
               vertical: AppSizes.spacingMedium,
               horizontal: AppSizes.spacingMedium),
@@ -299,6 +302,7 @@ class _SignUpScreenState extends State<SignUpScreen> with EmailValidator {
               ],
             ),
           ),
+        ),
         ),
       ),
     );
