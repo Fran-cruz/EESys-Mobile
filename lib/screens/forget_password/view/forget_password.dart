@@ -52,21 +52,29 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen>
     return BlocConsumer<ForgetPasswordBloc, ForgetPasswordBaseState>(
       listener: (BuildContext context, ForgetPasswordBaseState state) {
         if (state is ForgetPasswordFetchState) {
+          // close the loading dialog so the screen never stays loading
+          Navigator.of(context).pop();
           if (state.status == ForgetPasswordStatus.fail) {
-            ShowMessage.errorNotification( state.error ?? "",context);
-            Future.delayed(const Duration(seconds: 3)).then((value) {
-
-              Navigator.of(context).pop();
-            });
+            ShowMessage.errorNotification(
+                (state.error ?? "").isNotEmpty
+                    ? state.error!
+                    : StringConstants.somethingWrong.localized(),
+                context);
           } else if (state.status == ForgetPasswordStatus.success) {
             BaseModel? baseModel = state.baseModel;
-            (baseModel?.error != null || baseModel?.status==false)
-                ? ShowMessage.errorNotification(state.error ?? "",context)
-                : ShowMessage.successNotification(
-                    state.baseModel?.message ?? "",context);
-            Future.delayed(const Duration(seconds: 2)).then((value) {
-              Navigator.of(context).pop();
-            });
+            if (baseModel?.error != null || baseModel?.status == false) {
+              ShowMessage.errorNotification(
+                  (state.error ?? "").isNotEmpty
+                      ? state.error!
+                      : StringConstants.somethingWrong.localized(),
+                  context);
+            } else {
+              ShowMessage.successNotification(
+                  state.baseModel?.message ?? "", context);
+              Future.delayed(const Duration(seconds: 2)).then((value) {
+                if (context.mounted) Navigator.of(context).pop();
+              });
+            }
           }
         }
       },
@@ -196,7 +204,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen>
           });
 
       forgetPasswordBloc?.add(ForgetPasswordFetchEvent(
-        email: emailController.text,
+        email: emailController.text.trim(),
       ));
     }
   }
