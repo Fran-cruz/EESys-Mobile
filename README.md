@@ -23,6 +23,20 @@ iOS: <https://apps.apple.com/us/app/mobikul-bagisto-laravel-app/id6447519140>
 
 The minimum supported version is Android 7.0 (API 24). The `audio_session` plugin (transitive dependency) requires it, so `minSdkVersion` stays at 24.
 
+# Como ejecutar
+
+Requisitos: Flutter 3.32.5 y JDK 17.
+
+```sh
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter run --dart-define=API_BASE_URL=http://TU_IP:8000
+```
+
+- Emulador Android: `http://10.0.2.2:8000` (es el valor por defecto, no hace falta `--dart-define`).
+- Telefono fisico: usa la IP de tu PC en la LAN, por ejemplo `http://192.168.1.50:8000`. El telefono y la PC deben estar en la misma red.
+- El backend debe correr con `php artisan serve --host=0.0.0.0 --port=8000`, para que acepte conexiones desde fuera de la PC.
+
 # Features
 
 The open-source ecommerce mobile app comes with an array of features to improve your customers' shopping experience.
