@@ -19,6 +19,10 @@ Android: <https://play.google.com/store/apps/details?id=com.webkul.bagisto.mobik
 
 iOS: <https://apps.apple.com/us/app/mobikul-bagisto-laravel-app/id6447519140>
 
+# Android minimum version
+
+The minimum supported version is Android 7.0 (API 24). The `audio_session` plugin (transitive dependency) requires it, so `minSdkVersion` stays at 24.
+
 # Features
 
 The open-source ecommerce mobile app comes with an array of features to improve your customers' shopping experience.

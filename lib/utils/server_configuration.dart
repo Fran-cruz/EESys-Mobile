@@ -30,7 +30,7 @@ const String defaultCurrencyCode = "USD";
 
 const String defaultCurrencyName = "US Dollar";
 
-const String defaultAppTitle = "Bagisto App";
+const String defaultAppTitle = "Equipos Electricos";
 
 ///default channel name
 const String defaultChannelName = "com.webkul.bagisto_mobikul/channel";
