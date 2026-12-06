@@ -13,7 +13,7 @@ import 'dart:ui';
 
 const int defaultSplashDelay = 3;
 
-const String baseDomain = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:8000');
+const String baseDomain = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://eesys.up.railway.app');
 
 ///base url for the application
 const String baseUrl = "$baseDomain/graphql";
