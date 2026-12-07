@@ -86,7 +86,7 @@ class _HomePageViewState extends State<HomePageView> {
         ? Container(
             color: Theme.of(context).colorScheme.secondaryContainer,
             constraints: BoxConstraints(
-              maxHeight: 160,
+              maxHeight: 190,
               maxWidth: AppSizes.screenWidth,
             ),
             child: ListView.builder(

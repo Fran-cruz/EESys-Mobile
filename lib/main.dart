@@ -200,7 +200,7 @@ class _BagistoAppState extends State<BagistoApp> {
           builder: (context, ThemeProvider themeNotifier, child) {
         return MaterialApp(
           theme: MobiKulTheme.lightTheme,
-          themeMode: ThemeMode.system,
+          themeMode: ThemeMode.light,
           darkTheme: MobiKulTheme.darkTheme,
           initialRoute: appRoot,
           onGenerateRoute: generateRoute,

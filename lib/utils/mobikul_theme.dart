@@ -24,7 +24,7 @@ import 'package:google_fonts/google_fonts.dart';
 class MobiKulTheme {
   static String? fontFamily = GoogleFonts.montserrat().fontFamily;
   static const Color primaryColor = Color(0xFFFFFFFF);
-  static const Color accentColor = Color(0xFF000000);
+  static const Color accentColor = Color(0xFF0F4C81);
 
   // replace with client accent color
   static const Color skeletonLoaderColorLight = Color(0xFFE0E0E0);
@@ -159,6 +159,21 @@ class MobiKulTheme {
             fontFamily: fontFamily),
       ),
       dividerTheme: const DividerThemeData(color: Colors.black12),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: Colors.white,
+        indicatorColor: const Color(0xFFF4B400).withOpacity(0.35),
+        elevation: 8,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
+            fontSize: 12,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
+            color: const Color(0xFF0F4C81))),
+        iconTheme: WidgetStateProperty.resolveWith((states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? const Color(0xFF0F4C81)
+                : Colors.grey.shade600)),
+      ),
       bottomAppBarTheme: const BottomAppBarTheme(
         color: Color(0xFF2A65B3),
       ));
