@@ -41,18 +41,23 @@ class ServiceGridScreen extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 service?.title ?? '',
-                style: const TextStyle(
+                textAlign: TextAlign.center,
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
+                  color: Theme.of(context).colorScheme.onPrimary,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 service?.description ?? '',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: Colors.black87,
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onPrimary
+                      .withOpacity(0.8),
                 ),
               )
             ],

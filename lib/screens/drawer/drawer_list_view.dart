@@ -10,7 +10,9 @@
 
 import 'package:bagisto_app_demo/data_model/account_models/account_info_details.dart';
 import 'package:bagisto_app_demo/screens/drawer/utils/index.dart';
+import 'package:provider/provider.dart';
 import '../../utils/server_configuration.dart';
+import '../../utils/theme_provider.dart';
 import '../../utils/shared_preference_keys.dart';
 
 //ignore: must_be_immutable
@@ -312,6 +314,15 @@ class _DrawerListViewState extends State<DrawerListView> {
             ? (widget.currencyLanguageList?.baseCurrency?.name ??
                 defaultCurrencyName)
             : widget.customerCurrency));
+    drawerList.add(Builder(builder: (context) {
+      final themeProvider = context.watch<ThemeProvider>();
+      return SwitchListTile(
+        secondary: const Icon(Icons.dark_mode_outlined),
+        title: const Text('Tema oscuro'),
+        value: themeProvider.isDark == "dark",
+        onChanged: (on) => themeProvider.isDark = on ? "dark" : "light",
+      );
+    }));
     widget.isLoggedIn
         ? drawerList.add(DrawerAddItemList(
             onTap: () {

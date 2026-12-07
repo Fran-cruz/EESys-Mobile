@@ -104,7 +104,12 @@ class _GuestAddAddressFormState extends State<GuestAddAddressForm>
         countryData = state.countryData;
         countryList = state.countryData!.data;
         if (selectedCountry == null) {
-          selectedCountry = countryData?.data?.first;
+          // La tienda solo vende en Honduras: se fija el país y no se pregunta.
+          selectedCountry = countryData?.data
+                  ?.firstWhereOrNull((e) => e.code == 'HN') ??
+              countryData?.data?.first;
+          countryCode = selectedCountry?.code;
+          countryName = selectedCountry?.name ?? '';
           if ((selectedCountry?.states?.length ?? 0) > 0) {
             selectedState = selectedCountry?.states?.first;
           }
@@ -195,16 +200,7 @@ class _GuestAddAddressFormState extends State<GuestAddAddressForm>
                     CommonWidgets().getTextField(context, companyController,
                         StringConstants.companyNameHint.localized(),
                         label: StringConstants.companyNameLabel.localized(),
-                        validLabel:
-                            StringConstants.pleaseFillLabel.localized() +
-                                StringConstants.companyNameLabel.localized(),
-                        isRequired: true, validator: (companyName) {
-                      if (companyName!.isEmpty) {
-                        return StringConstants.pleaseFillLabel.localized() +
-                            StringConstants.companyNameLabel.localized();
-                      }
-                      return null;
-                    }, emailValue: billingAddress?.companyName),
+                        emailValue: billingAddress?.companyName),
                     const SizedBox(height: AppSizes.spacingWide),
                     CommonWidgets().getTextField(context, phoneController,
                         StringConstants.contactUsPhoneHint.localized(),
@@ -238,30 +234,6 @@ class _GuestAddAddressFormState extends State<GuestAddAddressForm>
                         }
                         return null;
                       },
-                    ),
-                    const SizedBox(height: AppSizes.spacingWide),
-                    CommonWidgets().getTextField(context, zipCodeController,
-                        StringConstants.zipHint.localized(),
-                        label: StringConstants.zipLabel.localized(),
-                        validLabel:
-                            StringConstants.pleaseFillLabel.localized() +
-                                StringConstants.zipLabel.localized(),
-                        keyboardType: TextInputType.number,
-                        isRequired: true, validator: (zipCode) {
-                      if (zipCode!.isEmpty) {
-                        return StringConstants.pleaseFillLabel.localized() +
-                            StringConstants.zipLabel.localized();
-                      }
-                      return null;
-                    }, emailValue: billingAddress?.address1.toString()),
-                    const SizedBox(height: AppSizes.spacingWide),
-                    CommonDropDownField(
-                      value: countryName,
-                      itemList: getCountryStrings(),
-                      hintText: StringConstants.countryHint.localized(),
-                      labelText: StringConstants.countryLabel.localized(),
-                      key: const Key('country'),
-                      callBack: dropdownUpdate,
                     ),
                     const SizedBox(height: AppSizes.spacingWide),
                     (selectedCountry != null &&

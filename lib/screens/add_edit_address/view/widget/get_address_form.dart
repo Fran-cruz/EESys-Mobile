@@ -125,29 +125,20 @@ class GetAddressForm extends StatelessWidget  with PhoneNumberValidator, EmailVa
               return null;
             },
           ),
-          if(isCheckout==false)const SizedBox(height: AppSizes.spacingWide),
-          if(isCheckout==false)Text(StringConstants.vatIdNote.localized()),
-          if(isCheckout==false)const SizedBox(height: 6),
-          if(isCheckout==false)CommonWidgets().getTextField(
-            context,
-            vatIdController,
-            StringConstants.vatIdHint.localized(),
-            label:   StringConstants.vatIdLabel.localized(),
-            validLabel: StringConstants.pleaseFillLabel.localized() + StringConstants.vatIdLabel.localized(),
-          ),
           const SizedBox(height: AppSizes.spacingWide),
           CommonWidgets().getTextField(
             context,
-            zipCodeController,
-            StringConstants.zipHint.localized(),
-            label: StringConstants.zipLabel.localized(),
-            isRequired: true,
-            validLabel: StringConstants.pleaseFillLabel.localized() + StringConstants.zipLabel.localized(),
+            vatIdController,
+            StringConstants.vatIdHint.localized(),
+            label: StringConstants.vatIdLabel.localized(),
+            validLabel: StringConstants.pleaseFillLabel.localized() +
+                StringConstants.vatIdLabel.localized(),
             keyboardType: TextInputType.number,
-            validator: (zipCode) {
-              if (zipCode!.isEmpty) {
-                return StringConstants.pleaseFillLabel.localized() +
-                    StringConstants.zipLabel.localized();
+            validator: (rtn) {
+              final v = (rtn ?? '').trim();
+              if (v.isEmpty) return null; // opcional
+              if (!RegExp(r'^\d{4}-?\d{4}-?\d{6}$').hasMatch(v)) {
+                return 'El RTN debe tener 14 dígitos (ej. 0801-1999-123456)';
               }
               return null;
             },

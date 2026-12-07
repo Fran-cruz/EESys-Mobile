@@ -35,22 +35,9 @@ class ThemeProvider extends ChangeNotifier {
     _isDark = appStoragePref.getTheme();
     notifyListeners();
     if (_isDark == "") {
-      ///Getting the system theme brightness (dark or light) from the MediaQuery object using the platformDispatcher property.
-      /// The platformBrightness property returns a Brightness enum value that indicates whether the system theme is dark or light.
-      /// The WidgetsBinding.instance.platformDispatcher.views.single property returns the single view that is associated with the
-      /// current widget tree. The MediaQueryData.fromView method creates a MediaQueryData object from the given view. The
-      /// MediaQueryData object contains information about the display, such as the size, pixel density, and brightness.
-      /// The platformBrightness property of the MediaQueryData object returns the brightness of the display.
-      if (MediaQueryData.fromView(
-                  WidgetsBinding.instance.platformDispatcher.views.single)
-              .platformBrightness ==
-          Brightness.dark) {
-        _isDark = "true";
-        appStoragePref.setTheme("true");
-      } else {
-        _isDark = "false";
-        appStoragePref.setTheme("false");
-      }
+      // Sin elección previa, la tienda arranca en tema claro (su marca).
+      _isDark = "false";
+      notifyListeners();
     } else {
       _isDark = appStoragePref.getTheme();
       notifyListeners();

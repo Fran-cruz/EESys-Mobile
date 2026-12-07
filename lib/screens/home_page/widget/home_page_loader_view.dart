@@ -17,20 +17,30 @@ class HomePageLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       height: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFE8F3FB), Color(0xFFFFF8DF)],
+          colors: dark
+              ? const [Color(0xFF0B385F), Color(0xFF121212)]
+              : const [Color(0xFFE8F3FB), Color(0xFFFFF8DF)],
         ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset('assets/images/logo.png', width: 180),
+          Container(
+            padding: dark ? const EdgeInsets.all(16) : EdgeInsets.zero,
+            decoration: BoxDecoration(
+              color: dark ? Colors.white : null,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Image.asset('assets/images/logo.png', width: 180),
+          ),
           const SizedBox(height: 28),
           const SizedBox(
             width: 140,
@@ -41,10 +51,10 @@ class HomePageLoader extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          const Text(
+          Text(
             'Cargando productos...',
             style: TextStyle(
-                color: Color(0xFF0F4C81),
+                color: dark ? Colors.white : const Color(0xFF0F4C81),
                 fontWeight: FontWeight.w600,
                 fontSize: 14),
           ),

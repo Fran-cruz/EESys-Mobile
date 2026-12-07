@@ -182,8 +182,23 @@ class MobiKulTheme {
       scaffoldBackgroundColor: _darkPrimaryVariantColor,
       highlightColor: skeletonLoaderColorDark,
       appBarTheme: AppBarTheme(
+        backgroundColor: const Color(0xFF121212),
+        foregroundColor: Colors.white,
+        iconTheme: const IconThemeData(color: Colors.white),
+        actionsIconTheme: const IconThemeData(color: Colors.white),
         titleTextStyle: TextStyle(
-            fontSize: 16, fontFamily: fontFamily, fontWeight: FontWeight.bold),
+            fontSize: 16,
+            color: Colors.white,
+            fontFamily: fontFamily,
+            fontWeight: FontWeight.bold),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: const Color(0xFF1E1E1E),
+        indicatorColor: const Color(0xFFF4B400).withOpacity(0.35),
+        labelTextStyle: WidgetStateProperty.all(
+            const TextStyle(fontSize: 12, color: Colors.white)),
+        iconTheme: WidgetStateProperty.all(
+            const IconThemeData(color: Colors.white)),
       ),
       checkboxTheme: CheckboxThemeData(
         side: MaterialStateBorderSide.resolveWith(

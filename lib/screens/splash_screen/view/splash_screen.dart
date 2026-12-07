@@ -31,10 +31,18 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: dark ? const Color(0xFF121212) : Colors.white,
       body: Center(
-        child: Image.asset('assets/images/logo.png', width: 180),
+        child: Container(
+          padding: dark ? const EdgeInsets.all(16) : EdgeInsets.zero,
+          decoration: BoxDecoration(
+            color: dark ? Colors.white : null,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Image.asset('assets/images/logo.png', width: 180),
+        ),
       ),
     );
   }
