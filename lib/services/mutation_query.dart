@@ -360,7 +360,6 @@ message
                     taxAmount
                     discountAmount
                 }
-                additional
             }
             formattedPrice {
                 grandTotal
