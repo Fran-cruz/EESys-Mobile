@@ -243,6 +243,12 @@ class _AddNewAddressState extends State<AddNewAddress> {
       if (state.status == AddEditStatus.success) {
         countryData = state.countryData;
         countryList = state.countryData!.data;
+        // Por ahora la tienda solo vende en Honduras: país fijo.
+        selectedCountry ??= countryList?.firstWhereOrNull((e) => e.code == 'HN');
+        countryCode = selectedCountry?.code;
+        if ((selectedCountry?.states?.length ?? 0) > 0 && selectedState == null) {
+          selectedState = selectedCountry?.states?.first;
+        }
         if (selectedCountry == null) {
           if (widget.isEdit ?? false) {
             var countryFromEdit = countryList?.firstWhereOrNull(
@@ -316,16 +322,6 @@ class _AddNewAddressState extends State<AddNewAddress> {
                 vatIdController: vatIdController,
                 isCheckout: widget.isCheckout,
               ),
-              CommonDropDownField(
-                value:
-                    widget.isEdit ?? false ? editCountryName : addCountryName,
-                itemList: getCountryStrings(),
-                hintText: StringConstants.countryHint.localized(),
-                labelText: StringConstants.countryLabel.localized(),
-                key: const Key('country'),
-                callBack: dropdownUpdate,
-              ),
-              const SizedBox(height: AppSizes.spacingWide),
               (selectedCountry != null &&
                       (selectedCountry!.states?.length ?? 0) > 0)
                   ? CommonDropDownField(

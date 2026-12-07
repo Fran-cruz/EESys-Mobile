@@ -73,6 +73,15 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
             onWebViewCreated: (c) {
               _controller = c;
               c.addJavaScriptHandler(
+                handlerName: 'outside',
+                callback: (args) {
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                      content: Text(
+                          'Esa ubicación está fuera de Honduras. Elige un punto dentro del país.')));
+                },
+              );
+              c.addJavaScriptHandler(
                 handlerName: 'pick',
                 callback: (args) {
                   if (args.length >= 2) {

@@ -23,8 +23,17 @@ String leafletHtml({double? lat, double? lng, bool interactive = false}) {
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap'
   }).addTo(map);
+  map.setMaxBounds([[12.5, -89.8], [17.0, -82.7]]);
+  map.options.minZoom = 6;
+  function inHonduras(lat, lng) {
+    return lat >= 12.98 && lat <= 16.52 && lng >= -89.36 && lng <= -83.15;
+  }
   var marker = null;
   function setPin(lat, lng, notify) {
+    if (notify && !inHonduras(lat, lng)) {
+      if (window.flutter_inappwebview) { window.flutter_inappwebview.callHandler('outside'); }
+      return;
+    }
     if (marker) { marker.setLatLng([lat, lng]); }
     else { marker = L.marker([lat, lng]).addTo(map); }
     map.setView([lat, lng], Math.max(map.getZoom(), 16));
