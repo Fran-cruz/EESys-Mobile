@@ -85,14 +85,17 @@ class _SaveAddressButtonState extends State<SaveAddressButton> {
           elevation: 0.0,
           height: AppSizes.buttonHeight,
           minWidth: MediaQuery.of(context).size.width,
-          color: Theme.of(context).colorScheme.onBackground,
-          textColor: Theme.of(context).colorScheme.secondaryContainer,
+          color: const Color(0xFF0F4C81),
+          textColor: Colors.white,
           onPressed: () {
             _onPressSaveButton();
           },
           child: Text(
             StringConstants.saveAddress.localized().toUpperCase(),
-            style: const TextStyle(fontSize: AppSizes.spacingLarge),
+            style: const TextStyle(
+                fontSize: AppSizes.spacingLarge,
+                color: Colors.white,
+                fontWeight: FontWeight.w700),
           ),
         ),
         const SizedBox(height: AppSizes.spacingWide),
