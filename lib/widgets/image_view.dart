@@ -14,6 +14,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/assets_constants.dart';
+import '../utils/server_configuration.dart';
 
 class ImageView extends StatelessWidget {
   final String? url;
@@ -31,13 +32,21 @@ class ImageView extends StatelessWidget {
       this.fit=BoxFit.fill })
       : super(key: key);
 
+  static String _resolve(String? raw) {
+    final value = (raw ?? '').trim();
+    if (value.isEmpty) return '';
+    if (value.startsWith('//')) return 'https:$value';
+    if (value.startsWith('/')) return '${baseDomain.replaceAll(RegExp(r'/+$'), '')}$value';
+    return value;
+  }
+
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
       width:  width != 0.0 ?  width : null,
       height: height != 0.0 ?  height : null,
       fit: fit ?? BoxFit.scaleDown,
-      imageUrl: url??"",
+      imageUrl: _resolve(url),
       placeholder: (context, url) => Image.asset(placeHolder ?? AssetConstants.placeHolder),
       errorWidget: (context, url, error) => Image.asset(placeHolder ?? AssetConstants.placeHolder),
     );
