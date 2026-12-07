@@ -261,7 +261,7 @@ class _AccountScreenState extends State<AccountScreen>
       accountInfoBloc?.add(AccountInfoUpdateEvent(
           firstName: firstNameController.text,
           lastName: lastNameController.text,
-          gender: genderValues?[currentGenderValue],
+          gender: const ['MALE', 'FEMALE', 'OTHER'][currentGenderValue.clamp(0, 2)],
           email: emailController.text,
           dob: dobController.text,
           phone: phoneController.text,
