@@ -11,7 +11,7 @@
 
 mixin PhoneNumberValidator {
   bool isValidPhone(phone) {
-    return RegExp(r'(^(?:[+0]9)?[0-9]{10,12}$)').hasMatch(phone);
+    return RegExp(r'^(?:\+?504[ -]?)?[0-9]{4}[ -]?[0-9]{4}$').hasMatch(phone.toString().trim());
   }
 }
 
