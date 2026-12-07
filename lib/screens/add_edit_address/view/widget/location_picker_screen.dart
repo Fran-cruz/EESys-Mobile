@@ -101,20 +101,6 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                           ? 'Toca el mapa para colocar el pin de entrega.'
                           : 'Pin: ${_lat!.toStringAsFixed(5)}, ${_lng!.toStringAsFixed(5)}. Toca otro punto para moverlo.',
                     ),
-                    const SizedBox(height: 10),
-                    ElevatedButton.icon(
-                      onPressed: (_lat != null && _lng != null)
-                          ? () => Navigator.pop(
-                              context, <double>[_lat!, _lng!])
-                          : null,
-                      icon: const Icon(Icons.check),
-                      label: const Text('Confirmar ubicación'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0F4C81),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -122,8 +108,27 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
           ),
         ],
       ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: ElevatedButton.icon(
+            onPressed: (_lat != null && _lng != null)
+                ? () => Navigator.pop(context, <double>[_lat!, _lng!])
+                : null,
+            icon: const Icon(Icons.check),
+            label: const Text('GUARDAR UBICACIÓN'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF0F4C81),
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: Colors.grey.shade400,
+              disabledForegroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+          ),
+        ),
+      ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 130),
+        padding: const EdgeInsets.only(bottom: 100),
         child: FloatingActionButton.extended(
           backgroundColor: const Color(0xFF0F4C81),
           foregroundColor: Colors.white,

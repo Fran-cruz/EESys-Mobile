@@ -1,7 +1,6 @@
 import 'package:bagisto_app_demo/utils/address_location_holder.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:location/location.dart' as loc;
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:bagisto_app_demo/services/api_client.dart';
 import 'leaflet_html.dart';
@@ -30,8 +29,6 @@ class UseMyLocationButton extends StatefulWidget {
 }
 
 class _UseMyLocationButtonState extends State<UseMyLocationButton> {
-  bool _loading = false;
-
   @override
   void initState() {
     super.initState();
@@ -56,70 +53,28 @@ class _UseMyLocationButtonState extends State<UseMyLocationButton> {
         .showSnackBar(SnackBar(content: Text(text)));
   }
 
-  Future<void> _useLocation() async {
-    setState(() => _loading = true);
+  Future<void> _fillFromCoords(double lat, double lng) async {
     try {
-      final location = loc.Location();
-
-      var serviceEnabled = await location.serviceEnabled();
-      if (!serviceEnabled) {
-        serviceEnabled = await location.requestService();
-        if (!serviceEnabled) {
-          _msg('Activa el GPS del teléfono para usar tu ubicación.');
-          return;
+      final marks = await placemarkFromCoordinates(lat, lng);
+      if (marks.isNotEmpty) {
+        final p = marks.first;
+        final street = [p.street, p.subLocality]
+            .where((e) => (e ?? '').trim().isNotEmpty)
+            .join(', ');
+        if (street.isNotEmpty) widget.street1Controller.text = street;
+        final city = p.locality ?? p.subAdministrativeArea ?? '';
+        if (city.isNotEmpty) widget.cityController.text = city;
+        if ((p.postalCode ?? '').isNotEmpty) {
+          widget.zipCodeController.text = p.postalCode!;
+        }
+        if ((p.administrativeArea ?? '').isNotEmpty) {
+          widget.stateNameController.text = p.administrativeArea!;
         }
       }
-
-      var permission = await location.hasPermission();
-      if (permission == loc.PermissionStatus.denied) {
-        permission = await location.requestPermission();
-      }
-      if (permission != loc.PermissionStatus.granted &&
-          permission != loc.PermissionStatus.grantedLimited) {
-        _msg('Necesitamos permiso de ubicación para usar este botón.');
-        return;
-      }
-
-      final data = await location.getLocation();
-      final lat = data.latitude;
-      final lng = data.longitude;
-      if (lat == null || lng == null) {
-        _msg('No se pudo obtener tu ubicación. Intenta de nuevo.');
-        return;
-      }
-
-      AddressLocationHolder.set(lat, lng);
-
-      try {
-        final marks = await placemarkFromCoordinates(lat, lng);
-        if (marks.isNotEmpty) {
-          final p = marks.first;
-          final street = [p.street, p.subLocality]
-              .where((e) => (e ?? '').trim().isNotEmpty)
-              .join(', ');
-          if (street.isNotEmpty) widget.street1Controller.text = street;
-          final city = p.locality ?? p.subAdministrativeArea ?? '';
-          if (city.isNotEmpty) widget.cityController.text = city;
-          if ((p.postalCode ?? '').isNotEmpty) {
-            widget.zipCodeController.text = p.postalCode!;
-          }
-          if ((p.administrativeArea ?? '').isNotEmpty) {
-            widget.stateNameController.text = p.administrativeArea!;
-          }
-        }
-      } catch (_) {
-        // Sin geocodificación igual guardamos las coordenadas.
-      }
-
-      if (mounted) {
-        setState(() {});
-        _msg('Ubicación guardada. Revisa que la dirección sea correcta.');
-      }
-    } catch (e) {
-      _msg('No se pudo obtener la ubicación.');
-    } finally {
-      if (mounted) setState(() => _loading = false);
+    } catch (_) {
+      // Sin geocodificación igual guardamos las coordenadas.
     }
+
   }
 
   Future<void> _pickOnMap() async {
@@ -134,6 +89,11 @@ class _UseMyLocationButtonState extends State<UseMyLocationButton> {
     );
     if (result != null && result.length == 2 && mounted) {
       setState(() => AddressLocationHolder.set(result[0], result[1]));
+      await _fillFromCoords(result[0], result[1]);
+      if (mounted) {
+        setState(() {});
+        _msg('Ubicación guardada. Revisa que la dirección sea correcta.');
+      }
     }
   }
 
@@ -168,39 +128,18 @@ class _UseMyLocationButtonState extends State<UseMyLocationButton> {
                 ),
               ),
             ),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _loading ? null : _useLocation,
-                  icon: _loading
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Icon(Icons.my_location, color: blue),
-                  label: Text(_loading ? 'Buscando...' : 'Mi ubicación',
-                      style: const TextStyle(
-                          color: blue, fontWeight: FontWeight.w600)),
-                  style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: blue),
-                      padding: const EdgeInsets.symmetric(vertical: 12)),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _pickOnMap,
-                  icon: const Icon(Icons.map_outlined, color: blue),
-                  label: const Text('Elegir en mapa',
-                      style: TextStyle(
-                          color: blue, fontWeight: FontWeight.w600)),
-                  style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: blue),
-                      padding: const EdgeInsets.symmetric(vertical: 12)),
-                ),
-              ),
-            ],
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: _pickOnMap,
+              icon: const Icon(Icons.map_outlined, color: blue),
+              label: const Text('Elegir ubicación en el mapa',
+                  style:
+                      TextStyle(color: blue, fontWeight: FontWeight.w600)),
+              style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: blue),
+                  padding: const EdgeInsets.symmetric(vertical: 12)),
+            ),
           ),
           if (lat != null && lng != null)
             Align(

@@ -12,7 +12,6 @@ import 'package:bagisto_app_demo/utils/address_location_holder.dart';
 import 'package:bagisto_app_demo/screens/add_edit_address/view/widget/use_my_location_button.dart';
 import 'package:bagisto_app_demo/screens/add_edit_address/utils/index.dart';
 
-import '../../location/view/location_screen.dart';
 
 class AddNewAddress extends StatefulWidget {
   final bool? isEdit;
@@ -125,47 +124,6 @@ class _AddNewAddressState extends State<AddNewAddress> {
           title: Text(widget.isEdit ?? false
               ? StringConstants.editAddressLabel.localized()
               : StringConstants.addAddressLabel.localized()),
-          actions: [
-            InkWell(
-              onTap: () async {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const LocationScreen())).then((value) {
-                  if (value is Map) {
-                    street1Controller.text =
-                        "${value['street1'] ?? ""} ${value['street2'] ?? ""} ${value['street3'] ?? ""}";
-                    cityController.text = value['city'] ?? "";
-                    zipCodeController.text = value['zip'];
-                    stateNameController.text = value['state'];
-                    setState(() {
-                      editCountryName = value['country'];
-                      addCountryName = value['country'];
-                      countryCode = value['countryCode'];
-                      stateName = value['state'];
-                      if (selectedCountry != null) {
-                        selectedCountry?.name = value['country'];
-                      } else {
-                        selectedCountry = Data(name: value['country']);
-                      }
-                    });
-                  }
-                });
-              },
-              child: Container(
-                margin: const EdgeInsets.only(right: AppSizes.spacingMedium),
-                padding: const EdgeInsets.all(AppSizes.spacingNormal),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    shape: BoxShape.circle),
-                child: Icon(
-                  Icons.my_location,
-                  color: Theme.of(context).colorScheme.background,
-                ),
-              ),
-            ),
-          ],
         ),
         body: _addEditAddressBloc(context),
       ),
