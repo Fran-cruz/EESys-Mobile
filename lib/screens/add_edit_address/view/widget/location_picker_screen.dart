@@ -58,14 +58,6 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Elegir ubicación'),
-        actions: [
-          TextButton(
-            onPressed: (_lat != null && _lng != null)
-                ? () => Navigator.pop(context, <double>[_lat!, _lng!])
-                : null,
-            child: const Text('CONFIRMAR'),
-          ),
-        ],
       ),
       body: Stack(
         children: [
@@ -100,18 +92,37 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
             child: Card(
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: Text(
-                  (_lat == null)
-                      ? 'Toca el mapa para colocar el pin de entrega.'
-                      : 'Pin: ${_lat!.toStringAsFixed(5)}, ${_lng!.toStringAsFixed(5)}. Toca otro punto para moverlo.',
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      (_lat == null)
+                          ? 'Toca el mapa para colocar el pin de entrega.'
+                          : 'Pin: ${_lat!.toStringAsFixed(5)}, ${_lng!.toStringAsFixed(5)}. Toca otro punto para moverlo.',
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton.icon(
+                      onPressed: (_lat != null && _lng != null)
+                          ? () => Navigator.pop(
+                              context, <double>[_lat!, _lng!])
+                          : null,
+                      icon: const Icon(Icons.check),
+                      label: const Text('Confirmar ubicación'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF0F4C81),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
             ),
           ),
         ],
       ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 72),
+        padding: const EdgeInsets.only(bottom: 130),
         child: FloatingActionButton.extended(
           onPressed: _locating ? null : _goToMyLocation,
           icon: const Icon(Icons.my_location),
