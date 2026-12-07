@@ -164,7 +164,7 @@ class SharedPreferenceHelper {
   }
 
   String getCurrencySymbol() {
-    return configurationStorage.read(configCurrencySymbol) ?? "\$";
+    return configurationStorage.read(configCurrencySymbol) ?? "L";
   }
 
   setCookieGet(String cookieData) {

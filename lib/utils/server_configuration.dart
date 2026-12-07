@@ -26,9 +26,9 @@ const String defaultStoreCode = "es";
 
 const String defaultLanguageName = "Español";
 
-const String defaultCurrencyCode = "USD";
+const String defaultCurrencyCode = "HNL";
 
-const String defaultCurrencyName = "US Dollar";
+const String defaultCurrencyName = "Lempira Hondureño";
 
 const String defaultAppTitle = "Equipos Electricos";
 
