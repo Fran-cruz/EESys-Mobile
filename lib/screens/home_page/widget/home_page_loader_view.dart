@@ -9,141 +9,44 @@
  *   @link https://store.webkul.com/license.html
  */
 
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:skeleton_loader/skeleton_loader.dart';
 
+/// Pantalla de carga de la tienda: fondo de marca, logo y barra de progreso.
 class HomePageLoader extends StatelessWidget {
   const HomePageLoader({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    List sliders =[1,2,3,4,5];
-    return SingleChildScrollView(
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFE8F3FB), Color(0xFFFFF8DF)],
+        ),
+      ),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SkeletonLoader(
-            highlightColor: Theme.of(context).highlightColor,
-            baseColor: Theme.of(context).scaffoldBackgroundColor,
-            builder: Column(
-              children: [
-                CarouselSlider.builder(
-                  itemCount: sliders.length,
-                  itemBuilder: (BuildContext context, int itemIndex, int realIndex) {
-                    return Container(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Container(color: Colors.red,),
-                    );
-                  },
-                  options: CarouselOptions(
-                    enlargeCenterPage: true,
-                    autoPlay: true,
-                    aspectRatio: 3.2,
-                    autoPlayCurve: Curves.fastOutSlowIn,
-                    enableInfiniteScroll: true,
-                    viewportFraction: 1.5,
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: sliders.asMap().entries.map((entry) {
-                    return Container(
-                      width: 8.0,
-                      height: 8.0,
-                      margin: const EdgeInsets.symmetric(
-                          vertical: 4,
-                          horizontal: 6.0),
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: (Theme.of(context).brightness ==
-                              Brightness.dark
-                              ? Colors.white
-                              : Colors.black)),
-                    );
-                  }).toList(),
-                ),
-              ],
+          Image.asset('assets/images/logo.png', width: 180),
+          const SizedBox(height: 28),
+          const SizedBox(
+            width: 140,
+            child: LinearProgressIndicator(
+              minHeight: 4,
+              color: Color(0xFFF4B400),
+              backgroundColor: Color(0x330F4C81),
             ),
           ),
-          SkeletonLoader(
-            highlightColor: Theme.of(context).highlightColor,
-            baseColor: Theme.of(context).scaffoldBackgroundColor,
-            builder: SizedBox(
-              height: MediaQuery.of(context).size.width / 2.5 + 220,
-              child: ListView.builder(
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(8.0,8,0,8),
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width / 1.8,
-                        child: const Card(
-                          color: Colors.red,
-                          margin: EdgeInsets.zero,
-                        ),
-                      ),
-                    );
-                  }),
-            ),
-          ),
-          SkeletonLoader(
-              highlightColor: Theme.of(context).highlightColor,
-              baseColor: Theme.of(context).scaffoldBackgroundColor,
-              items: 3,
-              builder: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Container(
-                  height: 150,
-                  color: Colors.red,
-                ),
-              )),
-          SkeletonLoader(
-            highlightColor: Theme.of(context).highlightColor,
-            baseColor: Theme.of(context).scaffoldBackgroundColor,
-            builder: SizedBox(
-              height: MediaQuery.of(context).size.width / 2.5 + 220,
-              child: ListView.builder(
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(8.0,0,0,8),
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width / 1.8,
-                        child: const Card(
-                          color: Colors.red,
-                          margin: EdgeInsets.zero,
-                        ),
-                      ),
-                    );
-                  }),
-            ),
-          ),
-          SkeletonLoader(
-            highlightColor: Theme.of(context).highlightColor,
-            baseColor: Theme.of(context).scaffoldBackgroundColor,
-            builder: SizedBox(
-              height: MediaQuery.of(context).size.width / 2.5 + 220,
-              child: ListView.builder(
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(8.0,0,0,8),
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width / 1.8,
-                        child: const Card(
-                          color: Colors.red,
-                          margin: EdgeInsets.zero,
-                        ),
-                      ),
-                    );
-                  }),
-            ),
+          const SizedBox(height: 14),
+          const Text(
+            'Cargando productos...',
+            style: TextStyle(
+                color: Color(0xFF0F4C81),
+                fontWeight: FontWeight.w600,
+                fontSize: 14),
           ),
         ],
       ),
