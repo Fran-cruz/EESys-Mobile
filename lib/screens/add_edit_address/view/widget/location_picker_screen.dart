@@ -125,6 +125,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(bottom: 130),
         child: FloatingActionButton.extended(
+          backgroundColor: const Color(0xFF0F4C81),
+          foregroundColor: Colors.white,
           onPressed: _locating ? null : _goToMyLocation,
           icon: const Icon(Icons.my_location),
           label: Text(_locating ? 'Buscando...' : 'Mi ubicación'),
