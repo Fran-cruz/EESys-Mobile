@@ -67,9 +67,56 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget buildUI() {
     return Scaffold(
-      appBar: CommonAppBar(StringConstants.builderAppName.localized()),
       drawer: _drawerData(context),
-      body: buildView(context),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _homeHeader(context),
+            Expanded(child: buildView(context)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Cabecera con logo (reemplaza el appbar)
+  Widget _homeHeader(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(4, 6, 12, 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+              color: const Color(0xFF0F4C81).withOpacity(0.12),
+              blurRadius: 8,
+              offset: const Offset(0, 2)),
+        ],
+      ),
+      child: Row(
+        children: [
+          Builder(
+            builder: (ctx) => IconButton(
+              icon: const Icon(Icons.menu, color: Color(0xFF0F4C81)),
+              onPressed: () => Scaffold.of(ctx).openDrawer(),
+            ),
+          ),
+          Image.asset('assets/images/logo.png', height: 40),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Equipos Eléctricos',
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: scheme.brightness == Brightness.dark
+                      ? Colors.black
+                      : const Color(0xFF0F4C81)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

@@ -9,6 +9,7 @@
  */
 
 import 'package:bagisto_app_demo/data_model/app_route_arguments.dart';
+import 'package:bagisto_app_demo/screens/main_shell/main_shell.dart';
 import 'package:bagisto_app_demo/data_model/order_model/order_detail_model.dart';
 import 'package:bagisto_app_demo/screens/account/bloc/account_info_bloc.dart';
 import 'package:bagisto_app_demo/screens/account/bloc/account_info_repository.dart';
@@ -127,7 +128,7 @@ Route<dynamic>? generateRoute(RouteSettings settings) {
                 create: (context) =>
                     DrawerBloc(repository: DrawerPageRepositoryImp())),
           ],
-          child: const HomeScreen(),
+          child: MainShell(home: const HomeScreen()),
         ),
       );
 

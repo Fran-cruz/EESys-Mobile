@@ -35,26 +35,6 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       actions: [
         if (!isInCartScreen)
-          IconButton(
-              onPressed: () {
-                if (index != 0) {
-                  Navigator.pushNamed(context, searchScreen);
-                }
-              },
-              icon: const Icon(
-                Icons.search,
-              )),
-        if (!isInCartScreen)
-          IconButton(
-              onPressed: () {
-                if (index != 1) {
-                  Navigator.pushNamed(context, compareScreen);
-                }
-              },
-              icon: const Icon(
-                Icons.compare_arrows,
-              )),
-        if (!isInCartScreen)
           StreamBuilder(
             stream: GlobalData.cartCountController.stream,
             builder: (BuildContext context, snapshot) {
