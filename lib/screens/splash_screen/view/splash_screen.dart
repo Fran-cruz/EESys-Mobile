@@ -32,27 +32,9 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Colors.white,
       body: Center(
-        child:
-        LottieBuilder.asset(AssetConstants.splashLottie),
-        // Stack(
-        //   children: [
-        //     SizedBox(
-        //       width: AppSizes.screenWidth.toDouble(),
-        //       height: AppSizes.screenHeight.toDouble(),
-        //       child: Image.asset(AssetConstants.splashImage,
-        //         fit: BoxFit.fill,
-        //       ),
-        //     ),
-        //     Positioned(
-        //       bottom: AppSizes.screenHeight * 0.1,
-        //       left: 0,
-        //       right: 0,
-        //       child: const Loader(),
-        //     )
-        //   ],
-        // ),
+        child: Image.asset('assets/images/logo.png', width: 180),
       ),
     );
   }
@@ -60,9 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
   _navigateHomepage() async {
     Directory appDocDir = await getApplicationDocumentsDirectory();
     appDocPath = appDocDir.path;
-    Timer(const Duration(seconds: defaultSplashDelay), () {
-      Navigator.pushReplacementNamed(context, home);
-    });
+    if (!mounted) return;
+    Navigator.pushReplacementNamed(context, home);
   }
 }
-
