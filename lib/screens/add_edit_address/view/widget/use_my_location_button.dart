@@ -2,7 +2,10 @@ import 'package:bagisto_app_demo/utils/address_location_holder.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:location/location.dart' as loc;
-import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:bagisto_app_demo/services/api_client.dart';
+import 'leaflet_html.dart';
+import 'location_picker_screen.dart';
 
 /// Botón "Usar mi ubicación actual": toma el GPS, completa calle, ciudad y
 /// código postal con geocodificación inversa y guarda las coordenadas.
@@ -11,8 +14,10 @@ class UseMyLocationButton extends StatefulWidget {
   final TextEditingController cityController;
   final TextEditingController zipCodeController;
   final TextEditingController stateNameController;
+  final String? addressId; // al editar: carga el pin guardado
 
   const UseMyLocationButton({
+    this.addressId,
     super.key,
     required this.street1Controller,
     required this.cityController,
@@ -26,6 +31,25 @@ class UseMyLocationButton extends StatefulWidget {
 
 class _UseMyLocationButtonState extends State<UseMyLocationButton> {
   bool _loading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final id = widget.addressId;
+    if (id != null && id.isNotEmpty) {
+      ApiClient().getAddressAdditional(id).then((point) {
+        if (!mounted || point == null) return;
+        if (AddressLocationHolder.hasValue || AddressLocationHolder.cleared) {
+          return; // el usuario ya cambió algo
+        }
+        final lat = (point['latitude'] as num?)?.toDouble();
+        final lng = (point['longitude'] as num?)?.toDouble();
+        if (lat != null && lng != null) {
+          setState(() => AddressLocationHolder.load(lat, lng));
+        }
+      });
+    }
+  }
 
   void _msg(String text) {
     ScaffoldMessenger.of(context)
@@ -64,8 +88,7 @@ class _UseMyLocationButtonState extends State<UseMyLocationButton> {
         return;
       }
 
-      AddressLocationHolder.latitude = lat;
-      AddressLocationHolder.longitude = lng;
+      AddressLocationHolder.set(lat, lng);
 
       try {
         final marks = await placemarkFromCoordinates(lat, lng);
@@ -99,61 +122,101 @@ class _UseMyLocationButtonState extends State<UseMyLocationButton> {
     }
   }
 
-  Future<void> _openMap() async {
-    final lat = AddressLocationHolder.latitude;
-    final lng = AddressLocationHolder.longitude;
-    if (lat == null || lng == null) return;
-    await launchUrl(
-      Uri.parse(
-          'https://www.openstreetmap.org/?mlat=$lat&mlon=$lng#map=17/$lat/$lng'),
-      mode: LaunchMode.externalApplication,
+  Future<void> _pickOnMap() async {
+    final result = await Navigator.push<List<double>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LocationPickerScreen(
+          initialLat: AddressLocationHolder.latitude,
+          initialLng: AddressLocationHolder.longitude,
+        ),
+      ),
     );
+    if (result != null && result.length == 2 && mounted) {
+      setState(() => AddressLocationHolder.set(result[0], result[1]));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     const blue = Color(0xFF0F4C81);
+    final lat = AddressLocationHolder.latitude;
+    final lng = AddressLocationHolder.longitude;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: _loading ? null : _useLocation,
-              icon: _loading
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.my_location, color: blue),
-              label: Text(
-                _loading ? 'Buscando ubicación...' : 'Usar mi ubicación actual',
-                style: const TextStyle(color: blue, fontWeight: FontWeight.w600),
-              ),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: blue),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-              ),
-            ),
-          ),
-          if (AddressLocationHolder.hasValue)
+          if (lat != null && lng != null)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Row(
-                children: [
-                  const Icon(Icons.check_circle, size: 16, color: Colors.green),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      'Ubicación guardada (${AddressLocationHolder.latitude!.toStringAsFixed(5)}, ${AddressLocationHolder.longitude!.toStringAsFixed(5)})',
-                      style: const TextStyle(fontSize: 12),
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: SizedBox(
+                  height: 170,
+                  child: IgnorePointer(
+                    child: InAppWebView(
+                      key: ValueKey('map-$lat-$lng'),
+                      initialData: InAppWebViewInitialData(
+                        data: leafletHtml(lat: lat, lng: lng),
+                        baseUrl: WebUri('https://localhost/'),
+                      ),
+                      initialSettings:
+                          InAppWebViewSettings(javaScriptEnabled: true),
                     ),
                   ),
-                  TextButton(
-                      onPressed: _openMap, child: const Text('Ver en mapa')),
-                ],
+                ),
+              ),
+            ),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _loading ? null : _useLocation,
+                  icon: _loading
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.my_location, color: blue),
+                  label: Text(_loading ? 'Buscando...' : 'Mi ubicación',
+                      style: const TextStyle(
+                          color: blue, fontWeight: FontWeight.w600)),
+                  style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: blue),
+                      padding: const EdgeInsets.symmetric(vertical: 12)),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _pickOnMap,
+                  icon: const Icon(Icons.map_outlined, color: blue),
+                  label: const Text('Elegir en mapa',
+                      style: TextStyle(
+                          color: blue, fontWeight: FontWeight.w600)),
+                  style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: blue),
+                      padding: const EdgeInsets.symmetric(vertical: 12)),
+                ),
+              ),
+            ],
+          ),
+          if (lat != null && lng != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => setState(AddressLocationHolder.remove),
+                icon: const Icon(Icons.location_off_outlined, size: 18),
+                label: const Text('Quitar ubicación del mapa'),
+              ),
+            )
+          else
+            const Padding(
+              padding: EdgeInsets.only(top: 6),
+              child: Text(
+                'Opcional: puedes guardar la dirección sin pin en el mapa.',
+                style: TextStyle(fontSize: 12, color: Colors.black54),
               ),
             ),
         ],

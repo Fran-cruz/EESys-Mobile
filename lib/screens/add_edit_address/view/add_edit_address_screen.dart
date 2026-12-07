@@ -341,6 +341,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
           child: Column(
             children: [
               UseMyLocationButton(
+                addressId: (widget.isEdit ?? false) ? widget.addressModel?.id : null,
                 street1Controller: street1Controller,
                 cityController: cityController,
                 zipCodeController: zipCodeController,

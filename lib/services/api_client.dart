@@ -894,6 +894,20 @@ class ApiClient {
     );
   }
 
+  /// Pin de entrega (latitud/longitud) guardado en una dirección, si lo tiene.
+  Future<Map<String, dynamic>?> getAddressAdditional(String id) async {
+    try {
+      final response = await (client.clientToQuery()).query(QueryOptions(
+        document: gql('query { address(id: $id) { additional { latitude longitude } } }'),
+        fetchPolicy: FetchPolicy.networkOnly,
+      ));
+      final additional = response.data?['address']?['additional'];
+      return additional is Map ? Map<String, dynamic>.from(additional) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   //Get address list
   Future<AddressModel?> getAddressData() async {
     var response = await (client.clientToQuery()).query(QueryOptions(
