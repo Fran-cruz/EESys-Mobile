@@ -8,6 +8,8 @@
  *   @link https://store.webkul.com/license.html
  */
 
+import 'package:bagisto_app_demo/utils/address_location_holder.dart';
+import 'package:bagisto_app_demo/screens/add_edit_address/view/widget/use_my_location_button.dart';
 import 'package:bagisto_app_demo/screens/add_edit_address/utils/index.dart';
 
 import '../../location/view/location_screen.dart';
@@ -59,6 +61,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
 
   @override
   void initState() {
+    AddressLocationHolder.clear();
     _fetchSharedPreferenceData();
     widget.isEdit ?? false
         ? companyController.text = widget.addressModel?.companyName ?? ""
@@ -337,6 +340,12 @@ class _AddNewAddressState extends State<AddNewAddress> {
               : AutovalidateMode.disabled,
           child: Column(
             children: [
+              UseMyLocationButton(
+                street1Controller: street1Controller,
+                cityController: cityController,
+                zipCodeController: zipCodeController,
+                stateNameController: stateNameController,
+              ),
               GetAddressForm(
                 firstNameController: firstNameController,
                 lastNameController: lastNameController,

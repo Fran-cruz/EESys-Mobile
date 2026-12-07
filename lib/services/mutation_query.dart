@@ -8,6 +8,7 @@
  *   @link https://store.webkul.com/license.html
  */
 
+import 'package:bagisto_app_demo/utils/address_location_holder.dart';
 import 'dart:convert';
 
 import 'package:bagisto_app_demo/screens/cart_screen/utils/cart_index.dart';
@@ -1333,6 +1334,7 @@ message
         phone: "$phone"
         vatId: "$vatId"
         defaultAddress: $isDefault
+        ${AddressLocationHolder.graphqlFragment}
     }) {
       success
       message
@@ -1368,6 +1370,7 @@ message
         postcode: "$postCode"
         phone: "$phone"
         vatId: "$vatId"
+        ${AddressLocationHolder.graphqlFragment}
     }) {
        success
        message
