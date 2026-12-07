@@ -35,7 +35,7 @@ class GdprScreenState extends State<GdprScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text('GDPR Data Requests',
+          title: Text('Solicitudes de datos (GDPR)',
               style: Theme.of(context).appBarTheme.titleTextStyle),
           // backgroundColor: Theme.of(context).colorScheme.secondary,
           backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
@@ -89,7 +89,7 @@ class GdprScreenState extends State<GdprScreen> {
               if (state is CreateGdprRequestState) {
                 if (state.status == CreateGdprRequestStatus.success) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Request created')),
+                    SnackBar(content: Text('Solicitud creada')),
                   );
                   gdprBloc?.add(FetchGdprRequestsList());
                 } else {

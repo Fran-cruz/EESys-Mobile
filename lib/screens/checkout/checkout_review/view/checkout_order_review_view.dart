@@ -116,7 +116,7 @@ class _CheckoutOrderReviewViewState extends State<CheckoutOrderReviewView> {
                           ),
                         ),
                         CommonWidgets().divider(),
-                        savePaymentModel.cart?.billingAddress != null ?_getFormattedBillingAddress(savePaymentModel): const Text('N/A'),
+                        savePaymentModel.cart?.billingAddress != null ?_getFormattedBillingAddress(savePaymentModel): const Text('N/D'),
                         savePaymentModel.cart?.billingAddress != null ?const SizedBox(height: AppSizes.spacingSmall): const SizedBox.shrink(),
                         savePaymentModel.cart?.billingAddress != null ?Text(
                           StringConstants.contact.localized() +
@@ -140,7 +140,7 @@ class _CheckoutOrderReviewViewState extends State<CheckoutOrderReviewView> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        savePaymentModel.cart?.shippingAddress != null ?_getFormattedShippingAddress(savePaymentModel): const Text('N/A'),
+                        savePaymentModel.cart?.shippingAddress != null ?_getFormattedShippingAddress(savePaymentModel): const Text('N/D'),
                         savePaymentModel.cart?.shippingAddress != null ?const SizedBox(height: AppSizes.spacingSmall): const SizedBox.shrink(),
                         savePaymentModel.cart?.shippingAddress != null ?Text(
                           StringConstants.contact.localized() +

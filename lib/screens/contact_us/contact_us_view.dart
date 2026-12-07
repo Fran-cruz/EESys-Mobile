@@ -238,7 +238,7 @@ class _ContactUsPageState extends State<ContactUsPage> with EmailValidator {
 
       contactUsScreenBloc?.add(ContactUsEvent(_name, _email, _phone, _message));
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Form submitted successfully!')),
+        const SnackBar(content: Text('¡Formulario enviado correctamente!')),
       );
     }
   }

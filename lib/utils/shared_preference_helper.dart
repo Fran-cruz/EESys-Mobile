@@ -180,7 +180,7 @@ class SharedPreferenceHelper {
   }
 
   String getCustomerLanguage() {
-    return configurationStorage.read(customerLanguage) ?? defaultStoreCode;
+    return defaultStoreCode; // la app es solo en español
   }
 
   setCurrencyCode(String currencyCode) {

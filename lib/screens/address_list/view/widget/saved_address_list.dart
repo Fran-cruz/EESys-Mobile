@@ -83,7 +83,7 @@ class SavedAddressList extends StatelessWidget {
                   const EdgeInsets.fromLTRB(AppSizes.spacingMedium, 0, 0, 0),
               child: Row(
                 children: [
-                  Text("Mobile: ",
+                  Text("Teléfono: ",
                       style: TextStyle(
                           color: Colors.grey[600],
                           fontSize: AppSizes.spacingLarge)),

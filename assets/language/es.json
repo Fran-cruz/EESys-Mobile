@@ -1,5 +1,5 @@
 {
-  "builderAppName": "Bagisto Laravel App",
+  "builderAppName": "Equipos Eléctricos",
   "openShopNow": "Abrir tienda ahora",
   "processWaitingMsg": "Por favor, espere mientras procesamos su solicitud.",
   "typeErrorMsg": "Ha habido un error al procesar su solicitud",
@@ -639,5 +639,7 @@
   "eventOn": "Evento en",
   "bookYourTickets": "Reserva tus entradas",
   "preferences": "Preferencias",
-  "yourInformation": " Tu información"
+  "yourInformation": " Tu información",
+  "chooseFile": "Elegir archivo",
+  "isRequired": "es obligatorio"
 }

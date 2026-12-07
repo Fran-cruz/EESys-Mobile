@@ -54,7 +54,7 @@ class Availability extends StatelessWidget {
       final slots = appointmentSlot?.slotOneDay;
 
       if (slots == null || slots.isEmpty || slots.first.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       final validSlots = slots.first
@@ -62,7 +62,7 @@ class Availability extends StatelessWidget {
           .toList();
 
       if (validSlots.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       return validSlots
@@ -75,13 +75,13 @@ class Availability extends StatelessWidget {
       final slotList = appointmentSlot?.slotOneDay;
 
       if (slotList == null || weekdayIndex < 0 || weekdayIndex >= slotList.length) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       final todaySlots = slotList[weekdayIndex];
 
       if (todaySlots == null || todaySlots.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       final validSlots = todaySlots
@@ -89,7 +89,7 @@ class Availability extends StatelessWidget {
           .toList();
 
       if (validSlots.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       return validSlots
@@ -98,7 +98,7 @@ class Availability extends StatelessWidget {
     }
 
 
-    return [const Text("Closed")];
+    return [const Text("Cerrado")];
   }
 
 
@@ -109,14 +109,14 @@ class Availability extends StatelessWidget {
       final slots = tableSlot?.slotManyDays;
 
       if (slots == null || slots.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       // Filter out any invalid slots (optional)
       final validSlots = slots.where((slot) => slot.from != null && slot.to != null).toList();
 
       if (validSlots.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       return validSlots
@@ -129,13 +129,13 @@ class Availability extends StatelessWidget {
       final slotList = tableSlot?.slotOneDay;
 
       if (slotList == null || weekdayIndex < 0 || weekdayIndex >= slotList.length) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       final todaySlots = slotList[weekdayIndex];
 
       if (todaySlots == null || todaySlots.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       final validSlots = todaySlots
@@ -143,7 +143,7 @@ class Availability extends StatelessWidget {
           .toList();
 
       if (validSlots.isEmpty) {
-        return [const Text("Closed")];
+        return [const Text("Cerrado")];
       }
 
       return validSlots
@@ -151,7 +151,7 @@ class Availability extends StatelessWidget {
           .toList();
     }
 
-    return [const Text("Closed")];
+    return [const Text("Cerrado")];
   }
 
 

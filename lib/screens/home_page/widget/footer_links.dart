@@ -48,67 +48,6 @@ class _FooterColumnsScreenState extends State<FooterColumnsScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text("Get Ready for our Fun Newsletter!"),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Text("Subscribe to stay in touch"),
-        ),
-        SizedBox(height: 12),
-        Form(
-          key: _signUpFormKey,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: CommonWidgets().getTextField(
-                    context,
-                    emailController,
-                    StringConstants.signInEmailHint.localized(),
-                    label: StringConstants.signInEmailLabel.localized(),
-                    isRequired: true,
-                    validator: (email) {
-                      if (email!.isEmpty) {
-                        return StringConstants.pleaseFillLabel.localized() +
-                            StringConstants.signInEmailLabel.localized();
-                      } else if (!isValidEmail(email)) {
-                        return StringConstants.enterValidEmail.localized();
-                      }
-                      return null;
-                    },
-                    validLabel: StringConstants.validEmailLabel.localized(),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  height: 51, // Matches the height of the text field
-                  child: MaterialButton(
-                    elevation: 0.0,
-                    color: Theme.of(context).colorScheme.onBackground,
-                    textColor: Theme.of(context).colorScheme.secondaryContainer,
-                    onPressed: () {
-                      if (_signUpFormKey.currentState?.validate() == true) {
-                        widget.homePageBloc?.add(
-                            SubscribeNewsLetterEvent(emailController.text));
-                        emailController.clear();
-                      }
-                    },
-                    child: Text(
-                      StringConstants.subscribe.localized().toUpperCase(),
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color:
-                              Theme.of(context).colorScheme.secondaryContainer),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
         Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(

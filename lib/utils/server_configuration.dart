@@ -24,7 +24,7 @@ const String defaultChannelId = "1";
 ///default store code
 const String defaultStoreCode = "es";
 
-const String defaultLanguageName = "English";
+const String defaultLanguageName = "Español";
 
 const String defaultCurrencyCode = "USD";
 
@@ -39,14 +39,7 @@ const String defaultChannelName = "com.webkul.bagisto_mobikul/channel";
 
 ///supported locales in app
 List<Locale> supportedLocale = [
-  Locale('en'),
-  Locale('fr'),
-  Locale('nl'),
-  Locale('tr'),
   Locale('es'),
-  Locale('ar'),
-  Locale('pt', 'BR'),
-  Locale('hi', 'IN'),
 ];
 
 const bool isPreFetchingEnable = true;
