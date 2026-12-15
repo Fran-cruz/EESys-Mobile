@@ -62,7 +62,7 @@ Future<void> main() async {
           AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(channel);
   await initHiveForFlutter();
-  hiveRegisterAdapter();
+  await hiveRegisterAdapter();
   loadWebContent();
   runApp(
     RestartWidget(

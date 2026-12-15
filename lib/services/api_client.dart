@@ -26,7 +26,6 @@ import 'package:bagisto_app_demo/screens/product_screen/utils/index.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 import 'offline_catalog_cache.dart';
-import '../utils/check_internet_connection.dart';
 
 import '../data_model/account_models/account_info_details.dart';
 import '../data_model/core_configs_model.dart';
@@ -120,10 +119,6 @@ class ApiClient {
     ];
     final effectiveFilters = (filters ?? []).isNotEmpty ? filters! : idFilter;
     final cacheKey = jsonEncode(effectiveFilters);
-    if (!await checkInternetConnection()) {
-      return OfflineCatalogCache.readCategories(cacheKey);
-    }
-
     var response = await (client.clientToQuery()).query(QueryOptions(
         document: gql(
           (filters ?? []).isNotEmpty
@@ -143,7 +138,11 @@ class ApiClient {
     );
 
     if (result?.data?.isNotEmpty ?? false) {
-      await OfflineCatalogCache.writeCategories(cacheKey, result!);
+      try {
+        await OfflineCatalogCache.writeCategories(cacheKey, result!);
+      } catch (e) {
+        log("Offline category cache unavailable: $e");
+      }
     }
 
     return (result?.data?.isNotEmpty ?? false)
@@ -482,9 +481,6 @@ class ApiClient {
       page: page,
       limit: limit,
     );
-    if (!await checkInternetConnection()) {
-      return OfflineCatalogCache.readProducts(cacheKey);
-    }
     try {
       var response = await (client.clientToQuery()).query(QueryOptions(
           document: gql(
@@ -501,7 +497,11 @@ class ApiClient {
       );
       // log("modall data: ${model?.data?.map((item) => item.toJson()).toList()}");
       if (model?.data?.isNotEmpty ?? false) {
-        await OfflineCatalogCache.writeProducts(cacheKey, model!);
+        try {
+          await OfflineCatalogCache.writeProducts(cacheKey, model!);
+        } catch (e) {
+          log("Offline product cache unavailable: $e");
+        }
       }
 
       return (model?.data?.isNotEmpty ?? false)
