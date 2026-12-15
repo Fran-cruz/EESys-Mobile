@@ -71,6 +71,8 @@ class MutationsData {
         id 
         type
         name
+        visibleWeb
+        visibleMobile
         
         translations {
             localeCode

@@ -376,58 +376,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final customizations = customHomeData.themeCustomization ??= [];
     {
-      final productSections = customizations
-          .where((element) => element.type == "product_carousel")
-          .length;
-
-      // The mobile home always keeps the three store sections available,
-      // even when the web-only theme configuration omits one of them.
-      if (productSections < 3) {
-        customizations.addAll([
-          ThemeCustomization(
-            id: "mobile_new_products",
-            type: "product_carousel",
-            name: "Nuevos productos",
-            translations: [
-              Translations(
-                localeCode: GlobalData.locale,
-                options: Options(
-                  title: "Nuevos productos",
-                  filters: [Filters(key: "new", value: "1")],
-                ),
-              ),
-            ],
-          ),
-          ThemeCustomization(
-            id: "mobile_featured_products",
-            type: "product_carousel",
-            name: "Destacados",
-            translations: [
-              Translations(
-                localeCode: GlobalData.locale,
-                options: Options(
-                  title: "Destacados",
-                  filters: [Filters(key: "featured", value: "1")],
-                ),
-              ),
-            ],
-          ),
-          ThemeCustomization(
-            id: "mobile_all_products",
-            type: "product_carousel",
-            name: "Todos los productos",
-            translations: [
-              Translations(
-                localeCode: GlobalData.locale,
-                options: Options(title: "Todos los productos"),
-              ),
-            ],
-          ),
-        ].take(3 - productSections));
-      }
-
       await Future.wait(
           customizations.map((element) async {
+        if (element.visibleMobile == false) return;
         List<Map<String, dynamic>>? filters = [];
 
         if (element.type == "category_carousel") {
@@ -456,16 +407,6 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       }));
 
-      // Always load the three mobile sections using stable IDs. These are
-      // independent from the web theme's configurable carousels.
-      homePageBloc?.add(FetchAllProductsEvent(
-          [{"key": '"new"', "value": '"1"'}], "mobile_new_products"));
-      homePageBloc?.add(FetchAllProductsEvent([{
-        "key": '"featured"',
-        "value": '"1"'
-      }], "mobile_featured_products"));
-      homePageBloc?.add(
-          FetchAllProductsEvent([], "mobile_all_products"));
     }
   }
 }

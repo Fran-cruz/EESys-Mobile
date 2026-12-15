@@ -32,9 +32,11 @@ class ThemeCustomization {
   String? id;
   String? type;
   String? name;
+  bool? visibleWeb;
+  bool? visibleMobile;
   List<Translations>? translations;
 
-  ThemeCustomization({this.id, this.type, this.name, this.translations});
+  ThemeCustomization({this.id, this.type, this.name, this.visibleWeb, this.visibleMobile, this.translations});
 
   factory ThemeCustomization.fromJson(Map<String, dynamic> json) =>
       _$ThemeCustomizationFromJson(json);

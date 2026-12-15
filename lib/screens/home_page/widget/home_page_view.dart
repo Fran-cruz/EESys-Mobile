@@ -158,6 +158,7 @@ class _HomePageViewState extends State<HomePageView> {
     int index = 0;
 
     customHomeData?.themeCustomization?.forEach((element) {
+      if (element.visibleMobile == false) return;
       switch (element.type) {
         case 'footer_links':
           footerWidgets.add(Column(
@@ -205,22 +206,24 @@ class _HomePageViewState extends State<HomePageView> {
           break;
 
         case "product_carousel":
-          // Product sections are rendered below from the shared, fixed
-          // mobile catalog so web-only theme changes cannot hide them.
+          final id = element.id?.toString() ?? '';
+          final productsModel = GlobalData.allProducts[id];
+          if (productsModel?.data?.isNotEmpty ?? false) {
+            homeWidgets.add(SizedBox(
+                height: (MediaQuery.of(context).size.width / 1.5) + 220,
+                child: NewProductView(
+                  title: element.translations?.firstOrNull?.options?.title ?? element.name ?? "",
+                  isLogin: widget.isLogin,
+                  model: productsModel?.data,
+                  callPreCache: widget.callPreCache,
+                  filters: element.translations?.firstOrNull?.options?.filters
+                      ?.map((f) => f.toJson()).toList(),
+                )));
+          }
           break;
-      }
+        }
       index++;
     });
-
-    homeWidgets.addAll([
-      _productSection("mobile_new_products", "Nuevos productos", [
-        {"key": "new", "value": "1"}
-      ]),
-      _productSection("mobile_featured_products", "Destacados", [
-        {"key": "featured", "value": "1"}
-      ]),
-      _productSection("mobile_all_products", "Todos los productos", const []),
-    ]);
 
     // The footer must always remain after the product catalog.
     homeWidgets.addAll(footerWidgets);
@@ -228,22 +231,4 @@ class _HomePageViewState extends State<HomePageView> {
     return homeWidgets;
   }
 
-  Widget _productSection(
-      String id, String title, List<Map<String, dynamic>> filters) {
-    final products = GlobalData.allProducts[id]?.data;
-    if (products?.isEmpty ?? true) {
-      return const SizedBox.shrink();
-    }
-
-    return SizedBox(
-      height: (MediaQuery.of(context).size.width / 1.5) + 220,
-      child: NewProductView(
-        title: title,
-        isLogin: widget.isLogin,
-        model: products,
-        callPreCache: widget.callPreCache,
-        filters: filters,
-      ),
-    );
-  }
 }
