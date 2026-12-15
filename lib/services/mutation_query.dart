@@ -465,6 +465,7 @@ message
             type
             isInWishlist
             isInSale
+            createdAt
             isSaleable
             name
             shareURL

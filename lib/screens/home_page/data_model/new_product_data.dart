@@ -65,6 +65,7 @@ class NewProducts extends HiveObject {
   String? url;
   @HiveField(13)
   bool? isNew;
+  String? createdAt;
   @HiveField(27)
   bool? isInSale;
   // @HiveField(14)
@@ -125,6 +126,7 @@ class NewProducts extends HiveObject {
       this.url,
       this.price,
       this.isNew,
+      this.createdAt,
       this.id,
       this.productId,
       // this.redirectId,

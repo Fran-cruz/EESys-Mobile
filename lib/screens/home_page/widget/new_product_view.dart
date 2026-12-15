@@ -54,6 +54,15 @@ class NewProductView extends StatefulWidget {
 }
 
 class _NewProductViewState extends State<NewProductView> {
+  bool _isNewProduct(NewProducts? product) {
+    if (product?.isNew != true || product?.createdAt == null) return false;
+
+    final createdAt = DateTime.tryParse(product!.createdAt!);
+    if (createdAt == null) return false;
+
+    final age = DateTime.now().difference(createdAt).inDays;
+    return age >= 0 && age < 30;
+  }
   HomePageBloc? homepageBloc;
   final ScrollController _controller = ScrollController();
 
@@ -173,8 +182,7 @@ class _NewProductViewState extends State<NewProductView> {
                                                     color: Colors.white),
                                               )),
                                         ))
-                                    : ((val?.productFlats?[0].isNew ?? true) ||
-                                            (val?.isNew ?? false))
+                                    : _isNewProduct(val)
                                         ? Positioned(
                                             left: AppSizes.spacingSmall,
                                             top: AppSizes.spacingSmall,
