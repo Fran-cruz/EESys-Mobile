@@ -43,12 +43,18 @@ plugins {
 android {
 
     ndkVersion = "27.0.12077973"
+    def signingProperties = new Properties()
+    def signingPropertiesFile = rootProject.file('key.properties')
+    if (signingPropertiesFile.exists()) {
+        signingProperties.load(new FileInputStream(signingPropertiesFile))
+    }
+
     signingConfigs {
         release {
-            storeFile file('/Users/afzal/AndroidStudioProjects/bagisto_2_flutter_mobile_app/Bagisto.jks')
-            storePassword 'admin123'
-            keyAlias 'bagisto'
-            keyPassword 'admin123'
+            storeFile file(signingProperties['storeFile'] ?: '../equipos-electricos-release.jks')
+            storePassword signingProperties['storePassword']
+            keyAlias signingProperties['keyAlias']
+            keyPassword signingProperties['keyPassword']
         }
     }
 
@@ -90,7 +96,7 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            signingConfig (signingConfigs.release.storeFile?.exists() ? signingConfigs.release : signingConfigs.debug)
+            signingConfig signingConfigs.release
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

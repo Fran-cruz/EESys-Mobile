@@ -36,7 +36,8 @@ captures/
 
 
 # Keystore files
-#*.jks
+*.jks
+android/key.properties
 app/libs/
 
 
