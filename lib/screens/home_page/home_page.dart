@@ -373,9 +373,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> getHomePageData(ThemeCustomDataModel? customHomeData) async {
     customHomeData ??= ThemeCustomDataModel(themeCustomization: []);
     this.customHomeData = customHomeData;
-    if (mounted) {
-      setState(() {});
-    }
 
     final customizations = customHomeData.themeCustomization ??= [];
     {
