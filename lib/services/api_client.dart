@@ -8,6 +8,7 @@
  *   @link https://store.webkul.com/license.html
  */
 
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
@@ -23,6 +24,9 @@ import 'package:bagisto_app_demo/data_model/review_model/review_model.dart';
 import 'package:bagisto_app_demo/data_model/sign_in_model/signin_model.dart';
 import 'package:bagisto_app_demo/screens/product_screen/utils/index.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
+
+import 'offline_catalog_cache.dart';
+import '../utils/check_internet_connection.dart';
 
 import '../data_model/account_models/account_info_details.dart';
 import '../data_model/core_configs_model.dart';
@@ -114,6 +118,11 @@ class ApiClient {
         "value": "$id",
       }
     ];
+    final effectiveFilters = (filters ?? []).isNotEmpty ? filters! : idFilter;
+    final cacheKey = jsonEncode(effectiveFilters);
+    if (!await checkInternetConnection()) {
+      return OfflineCatalogCache.readCategories(cacheKey);
+    }
 
     var response = await (client.clientToQuery()).query(QueryOptions(
         document: gql(
@@ -127,11 +136,19 @@ class ApiClient {
             ? FetchPolicy.cacheAndNetwork
             : FetchPolicy.networkOnly));
 
-    return handleResponse(
+    final result = await handleResponse(
       response,
       'homeCategories',
       (json) => GetDrawerCategoriesData.fromJson(json),
     );
+
+    if (result?.data?.isNotEmpty ?? false) {
+      await OfflineCatalogCache.writeCategories(cacheKey, result!);
+    }
+
+    return (result?.data?.isNotEmpty ?? false)
+        ? result
+        : await OfflineCatalogCache.readCategories(cacheKey);
   }
 
   Future<CurrencyLanguageList?> getLanguageCurrency() async {
@@ -460,6 +477,14 @@ class ApiClient {
 
   Future<NewProductsModel?> getAllProducts(
       {List<Map<String, dynamic>>? filters, int? page, int limit = 15}) async {
+    final cacheKey = OfflineCatalogCache.key(
+      filters: filters,
+      page: page,
+      limit: limit,
+    );
+    if (!await checkInternetConnection()) {
+      return OfflineCatalogCache.readProducts(cacheKey);
+    }
     try {
       var response = await (client.clientToQuery()).query(QueryOptions(
           document: gql(
@@ -475,10 +500,16 @@ class ApiClient {
         (json) => NewProductsModel.fromJson(json),
       );
       // log("modall data: ${model?.data?.map((item) => item.toJson()).toList()}");
-      return model;
+      if (model?.data?.isNotEmpty ?? false) {
+        await OfflineCatalogCache.writeProducts(cacheKey, model!);
+      }
+
+      return (model?.data?.isNotEmpty ?? false)
+          ? model
+          : await OfflineCatalogCache.readProducts(cacheKey);
     } catch (e) {
       log("Error in getAllProducts: $e");
-      return null;
+      return OfflineCatalogCache.readProducts(cacheKey);
     }
   }
 
@@ -650,6 +681,9 @@ class ApiClient {
     String password,
     bool remember,
   ) async {
+    // Do not let a previous web/mobile session cookie override the account
+    // that is about to authenticate with its bearer token.
+    appStoragePref.setCookieGet("");
     var response = await (client.clientToQuery()).mutate(MutationOptions(
       document: gql(
         mutation.customerLogin(

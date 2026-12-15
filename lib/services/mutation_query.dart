@@ -1246,7 +1246,8 @@ message
   }
 
   String getAddressList() {
-    int first = 11;
+    // Keep the mobile address book aligned with the web account.
+    int first = 100;
     int page = 1;
     return """
     query addresses {
@@ -1621,6 +1622,8 @@ message
             title
             methods {
                 code 
+                label
+                price
                 formattedPrice
             }
         }

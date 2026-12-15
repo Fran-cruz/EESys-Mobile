@@ -199,7 +199,8 @@ class _HomePageViewState extends State<HomePageView> {
           break;
 
         case "category_carousel":
-          homeWidgets.add(buildCategories(size));
+          // Categories remain available from the drawer; they are not shown
+          // as a carousel on the mobile home page.
           break;
 
         case "product_carousel":

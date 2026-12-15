@@ -174,7 +174,6 @@ class _CheckoutShippingPageViewState extends State<CheckoutShippingPageView> {
 
   _shippingMethods(SaveCheckoutAddresses checkOutSaveAddressModel) {
     return Container(
-        height: AppSizes.spacingWide * 5,
         padding: const EdgeInsets.symmetric(vertical: AppSizes.spacingNormal),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +191,7 @@ class _CheckoutShippingPageViewState extends State<CheckoutShippingPageView> {
                   key: const Key('Shipping'),
                   labels: checkOutSaveAddressModel.shippingMethods
                           ?.map((e) =>
-                              '${e.title ?? ''}  ${e.methods?.formattedPrice.toString() ?? ''}')
+                              '${e.title ?? ''}  ${e.methods?.code == 'flatrate_flatrate' && (e.methods?.price ?? 0) == 0 ? 'L ?.00' : e.methods?.formattedPrice.toString() ?? ''}')
                           .toList() ??
                       [],
                   onChange: (value, index) {

@@ -76,14 +76,16 @@ class ShippingMethods {
 @JsonSerializable()
 class Methods {
   String? code;
-  // String? label;
-  // int? price;
+  String? label;
+  double? price;
   String? formattedPrice;
   // int? basePrice;
   // String? formattedBasePrice;
 
   Methods({
     this.code,
+    this.label,
+    this.price,
     this.formattedPrice,
   });
 

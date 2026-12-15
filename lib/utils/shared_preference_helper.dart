@@ -68,6 +68,7 @@ class SharedPreferenceHelper {
     configurationStorage.write(customerProfilePicUrl, '');
     configurationStorage.write(customerBannerPicUrl, '');
     configurationStorage.write(customerToken, '0');
+    configurationStorage.write(cookie, '');
     configurationStorage.remove(customerDetails);
   }
 
