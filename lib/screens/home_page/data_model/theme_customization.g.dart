@@ -37,6 +37,7 @@ ThemeCustomization _$ThemeCustomizationFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String?,
       type: json['type'] as String?,
       name: json['name'] as String?,
+      sortOrder: (json['sortOrder'] as num?)?.toInt(),
       visibleWeb: json['visibleWeb'] as bool?,
       visibleMobile: json['visibleMobile'] as bool?,
       translations: (json['translations'] as List<dynamic>?)
@@ -49,6 +50,7 @@ Map<String, dynamic> _$ThemeCustomizationToJson(ThemeCustomization instance) =>
       'id': instance.id,
       'type': instance.type,
       'name': instance.name,
+      'sortOrder': instance.sortOrder,
       'visibleWeb': instance.visibleWeb,
       'visibleMobile': instance.visibleMobile,
       'translations': instance.translations,

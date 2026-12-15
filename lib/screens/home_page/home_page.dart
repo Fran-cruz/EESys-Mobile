@@ -375,6 +375,7 @@ class _HomeScreenState extends State<HomeScreen> {
     this.customHomeData = customHomeData;
 
     final customizations = customHomeData.themeCustomization ??= [];
+    customizations.sort((a, b) => (a.sortOrder ?? 0).compareTo(b.sortOrder ?? 0));
     {
       await Future.wait(
           customizations.map((element) async {

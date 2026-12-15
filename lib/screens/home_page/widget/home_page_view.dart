@@ -154,14 +154,13 @@ class _HomePageViewState extends State<HomePageView> {
   List<Widget> getHomepageView(
       ThemeCustomDataModel? customHomeData, Size size) {
     List<Widget> homeWidgets = [];
-    final footerWidgets = <Widget>[];
     int index = 0;
 
     customHomeData?.themeCustomization?.forEach((element) {
       if (element.visibleMobile == false) return;
       switch (element.type) {
         case 'footer_links':
-          footerWidgets.add(Column(
+          homeWidgets.add(Column(
             children: [
               RecentView(
                 isLogin: widget.isLogin,
@@ -173,7 +172,7 @@ class _HomePageViewState extends State<HomePageView> {
                 buildReachBottomView(context, _scrollController)
             ],
           ));
-          footerWidgets.add(FooterColumnsScreen(
+          homeWidgets.add(FooterColumnsScreen(
             element.translations?.firstOrNull?.options,
             title: element.name,
             homePageBloc: widget.homePageBloc,
@@ -224,9 +223,6 @@ class _HomePageViewState extends State<HomePageView> {
         }
       index++;
     });
-
-    // The footer must always remain after the product catalog.
-    homeWidgets.addAll(footerWidgets);
 
     return homeWidgets;
   }

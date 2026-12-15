@@ -71,6 +71,7 @@ class MutationsData {
         id 
         type
         name
+        sortOrder
         visibleWeb
         visibleMobile
         
