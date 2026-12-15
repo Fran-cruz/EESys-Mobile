@@ -41,6 +41,14 @@ class _HomePageViewState extends State<HomePageView> {
   final _scrollController = ScrollController();
   List<double> htmlHeight = [];
 
+  bool _isRecentNewProduct(NewProducts product) {
+    if (product.isNew != true || product.createdAt == null) return false;
+    final createdAt = DateTime.tryParse(product.createdAt!);
+    if (createdAt == null) return false;
+    final age = DateTime.now().difference(createdAt).inDays;
+    return age >= 0 && age < 30;
+  }
+
   @override
   void initState() {
     htmlHeight = List.generate(
@@ -207,16 +215,20 @@ class _HomePageViewState extends State<HomePageView> {
         case "product_carousel":
           final id = element.id?.toString() ?? '';
           final productsModel = GlobalData.allProducts[id];
-          if (productsModel?.data?.isNotEmpty ?? false) {
+          final filters = element.translations?.firstOrNull?.options?.filters;
+          final isNewSection = filters?.any((filter) => filter.key == 'new' && filter.value == '1') ?? false;
+          final products = isNewSection
+              ? productsModel?.data?.where(_isRecentNewProduct).toList()
+              : productsModel?.data;
+          if (products?.isNotEmpty ?? false) {
             homeWidgets.add(SizedBox(
                 height: (MediaQuery.of(context).size.width / 1.5) + 220,
                 child: NewProductView(
                   title: element.translations?.firstOrNull?.options?.title ?? element.name ?? "",
                   isLogin: widget.isLogin,
-                  model: productsModel?.data,
+                  model: products,
                   callPreCache: widget.callPreCache,
-                  filters: element.translations?.firstOrNull?.options?.filters
-                      ?.map((f) => f.toJson()).toList(),
+                  filters: filters?.map((f) => f.toJson()).toList(),
                 )));
           }
           break;
