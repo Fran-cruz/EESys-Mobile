@@ -370,9 +370,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> getHomePageData(ThemeCustomDataModel? customHomeData) async {
-    customHomeData?.themeCustomization ??= [];
-    if (customHomeData?.themeCustomization != null) {
-      final customizations = customHomeData!.themeCustomization!;
+    customHomeData ??= ThemeCustomDataModel(themeCustomization: []);
+    this.customHomeData = customHomeData;
+    if (mounted) {
+      setState(() {});
+    }
+
+    final customizations = customHomeData.themeCustomization ??= [];
+    {
       final productSections = customizations
           .where((element) => element.type == "product_carousel")
           .length;
