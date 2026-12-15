@@ -323,12 +323,13 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     }
 
-    return (GlobalData.allProducts.isEmpty)
-        ? const HomePageLoader()
-        : SafeArea(
-            child: HomePageView(customHomeData, isLoading,
-                getHomeCategoriesData, isLoggedIn, homePageBloc, callPreCache),
-          );
+    // Do not block the complete home screen while a product request is slow
+    // or unavailable. Each product section renders as soon as its own data
+    // arrives, and the rest of the store remains usable meanwhile.
+    return SafeArea(
+      child: HomePageView(customHomeData, isLoading, getHomeCategoriesData,
+          isLoggedIn, homePageBloc, callPreCache),
+    );
   }
 
   ///fetch data from shared pref
