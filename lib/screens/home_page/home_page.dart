@@ -457,6 +457,17 @@ class _HomeScreenState extends State<HomeScreen> {
           homePageBloc?.add(FetchAllProductsEvent(filters, id));
         }
       }));
+
+      // Always load the three mobile sections using stable IDs. These are
+      // independent from the web theme's configurable carousels.
+      homePageBloc?.add(FetchAllProductsEvent(
+          [{"key": '"new"', "value": '"1"'}], "mobile_new_products"));
+      homePageBloc?.add(FetchAllProductsEvent([{
+        "key": '"featured"',
+        "value": '"1"'
+      }], "mobile_featured_products"));
+      homePageBloc?.add(
+          FetchAllProductsEvent([], "mobile_all_products"));
     }
   }
 }
