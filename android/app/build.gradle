@@ -51,7 +51,9 @@ android {
 
     signingConfigs {
         release {
-            storeFile file(signingProperties['storeFile'] ?: '../equipos-electricos-release.jks')
+            storeFile signingProperties['storeFile']
+                ? rootProject.file(signingProperties['storeFile'])
+                : rootProject.file('../equipos-electricos-release.jks')
             storePassword signingProperties['storePassword']
             keyAlias signingProperties['keyAlias']
             keyPassword signingProperties['keyPassword']
